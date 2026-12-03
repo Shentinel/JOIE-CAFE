@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joie Inventory</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1b1a;--bar:#262624;--panel:#222220;--row:#2a2a27;--line:#363633;--tx:#ece9e2;--mu:#98948a;--or:#d97757;--or2:#b95a3b;--gn:#3fa660;--rd:#d4504a;--am:#e0a23b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.45 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--bar);display:flex;align-items:center;gap:20px;padding:0 20px;border-bottom:1px solid var(--line);min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;white-space:nowrap}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--or);display:grid;place-items:center;color:#1b1b1a;font-style:normal;font-weight:700}
+nav.top{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.top button{background:none;border:0;padding:21px 14px;cursor:pointer;color:var(--mu);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+nav.top button:hover{color:var(--tx)}
+nav.top button.on{color:#fff;background:var(--or2);border-bottom-color:var(--or)}
+.tools{display:flex;align-items:center;gap:6px}
+.ic{background:none;border:0;width:38px;height:38px;border-radius:8px;cursor:pointer;display:grid;place-items:center;position:relative}
+.ic:hover{background:var(--row)}
+.ic svg{width:20px;height:20px;stroke:var(--tx);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--or)}
+.crumb{padding:12px 24px;color:var(--or);border-bottom:1px solid var(--line);background:#1f1f1d}
+.shell{display:flex;flex:1;min-height:0}
+aside{width:230px;padding:22px 0 22px 16px;border-right:1px solid var(--line);flex-shrink:0}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;padding:11px 14px;margin-bottom:3px;border-radius:8px 0 0 8px;cursor:pointer;color:var(--tx)}
+aside button:hover{background:var(--row)}
+aside button.on{background:var(--or2);color:#fff;font-weight:600}
+main{flex:1;padding:24px 28px;overflow:auto;min-width:0}
+h1{margin:0;font-size:23px;color:var(--or);font-weight:700}
+.sub{color:var(--mu);margin:2px 0 16px}
+.hr{border-top:1px solid var(--line);margin:14px 0 18px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.bar .sp{flex:1}
+.in{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+.in:focus,.btn:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+.btn{background:var(--or);color:#1b1b1a;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+.btn:hover{background:#e58a6c}
+.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;padding:11px 14px;font-weight:700;border-bottom:1px solid var(--line);background:var(--bar)}
+td{padding:11px 14px;border-bottom:1px solid #2d2d2a}
+tbody tr:nth-child(odd){background:var(--row)}
+tbody tr:hover{background:#31312d}
+tbody tr:last-child td{border-bottom:0}
+.b{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.g{background:#1f3b29;color:#6fd391}.o{background:#43301a;color:#f0b559}.r{background:#46231f;color:#f08a84}.x{background:#33332f;color:#b5b1a6}
+.act{display:flex;gap:6px}
+.sm{background:none;border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px}
+.sm:hover{border-color:var(--or);color:var(--or)}
+.sm.d:hover{border-color:var(--rd);color:var(--rd)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card small{color:var(--mu)}
+.card b{display:block;font-size:26px;margin-top:4px}
+.card.hi{border-color:var(--or2)}.card.hi b{color:var(--or)}
+h2{font-size:16px;margin:22px 0 10px}
+.two{display:grid;grid-template-columns:1fr;gap:4px}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:flex;flex-direction:column;gap:6px;color:var(--mu);font-weight:500}
+.form .full{grid-column:1/-1}
+.form .in{color:var(--tx)}
+.form .end{grid-column:1/-1;display:flex;gap:10px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 16px;cursor:pointer;color:var(--mu)}
+.tabs button.on{background:var(--or);border-color:var(--or);color:#1b1b1a;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--or);color:#1b1b1a;font-weight:700;padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media(max-width:760px){
+header{gap:8px;padding:0 10px;flex-wrap:wrap}.logo span{display:none}
+.shell{flex-direction:column}
+aside{width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}
+aside button{width:auto;white-space:nowrap;border-radius:8px;margin:0 4px 0 0}
+main{padding:18px 14px}.form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>J</i><span>Joie Inventory</span></div>
+  <nav class="top" id="top"></nav>
+  <div class="tools">
+    <button class="ic" title="Search" onclick="$('#q') ? $('#q').focus() : toast('Search opened')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="ic" title="Notifications" onclick="toast('3 new notifications')"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+    <button class="ic" title="Log out" onclick="toast('Logged out')"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg></button>
+  </div>
+</header>
+<div class="crumb" id="crumb"></div>
+<div class="shell"><aside id="side"></aside><main id="main"></main></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
+const M={g:['Active','In Stock','Completed','Approved','Delivered','Received'],o:['Low Stock','Pending','Issued','Shipped','Partial'],r:['Out of Stock','Rejected','Cancelled','Inactive','Expired','Damage','Spoilage']};
+const B=t=>{const k=Object.keys(M).find(k=>M[k].includes(t))||'x';return `<span class="b ${k}">${t}</span>`};
+const ACT='<div class="act"><button class="sm" onclick="toast(\'Update clicked\')">Update</button><button class="sm d" onclick="toast(\'Delete clicked\')">Delete</button></div>';
+const php=n=>'₱'+n.toLocaleString();
+const tbl=(c,r)=>`<div class="wrap"><table><thead><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const bar=(add,to)=>`<div class="bar"><input class="in" id="q" placeholder="Search" oninput="filt(this.value)">${add?`<button class="btn" onclick="go('${to}')">+ ${add}</button>`:''}<span class="sp"></span><button class="btn ghost" onclick="toast('Exporting…')">Export</button></div>`;
+const filt=v=>document.querySelectorAll('tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(v.toLowerCase())?'':'none');
+const form=(f,btn,back)=>`<div class="form">${f.map(([l,t,o,full])=>`<label class="${full?'full':''}">${l}${t=='select'?`<select class="in">${o.map(x=>`<option>${x}</option>`).join('')}</select>`:t=='area'?'<textarea class="in" rows="3"></textarea>':`<input class="in" type="${t}">`}</label>`).join('')}<div class="end"><button class="btn" onclick="toast('${btn} saved')">${btn}</button><button class="btn ghost" onclick="go('${back}')">Cancel</button></div></div>`;
+const cards=a=>`<div class="cards">${a.map(([l,v,h])=>`<div class="card ${h?'hi':''}"><small>${l}</small><b>${v}</b></div>`).join('')}</div>`;
+
+const items=[['ITM-001','Arabica Beans 1kg','Whole bean, house blend','Coffee',48,'In Stock',680],['ITM-002','Fresh Milk 1L','Full cream','Dairy',6,'Low Stock',95],['ITM-003','Oat Milk 1L','Barista edition','Dairy',22,'In Stock',165],['ITM-004','Vanilla Syrup 750ml','Sweetener','Syrups',0,'Out of Stock',420],['ITM-005','Paper Cups 12oz','Pack of 50','Supplies',14,'Low Stock',210]];
+const low=items.filter(i=>i[5]!='In Stock');
+const lowT=tbl(['Item Name','Current Stock','Minimum Stock Level','Stock Status'],low.map(i=>[i[1],i[4],20,B(i[5])]));
+const sales={Today:[18420,64,288],Weekly:[121300,402,302],Monthly:[512900,1710,300],Annual:[6104500,20480,298]};
+const tx=[['TXN-1042','Today 10:42 AM','Americano x2, Croissant x1',3,'₱415'],['TXN-1041','Today 10:30 AM','Latte x1',1,'₱145'],['TXN-1040','Today 10:12 AM','Beans 1kg x1',1,'₱680'],['TXN-1039','Today 9:55 AM','Cappuccino x3',3,'₱465']];
+
+const NAV={
+ dashboard:['Dashboard',[['overview','Overview']]],
+ accounts:['Accounts',[['accounts-list','Accounts'],['register-account','Register Account']]],
+ stock:['Stock',[['stock-items','Stock Items'],['add-item','Add Item'],['stock-in','Stock In / Adjustment'],['transfer-orders','Transfer Orders'],['waste-items','Waste Items']]],
+ tracking:['Tracking',[['purchase-orders','Purchase Orders'],['sales-orders','Sales Orders'],['pending-shipments','Pending Shipments']]],
+ categories:['Categories',[['category-list','Category List'],['category-items','Category Items']]],
+ reservation:['Reservation',[['tables-reserved','Tables Reserved']]],
+ report:['Report',[['sales-report','Sales Report'],['stock-report','Stock Report'],['transfer-history','Transfer History']]]
+};
+let tab='Today';
+const V={
+ 'overview':()=>['Dashboard','Whats happening in the shop today',
+  cards([['Today revenue',php(sales.Today[0]),1],['Transaction count',sales.Today[1]],['Average order value',php(sales.Today[2])]])+
+  '<h2>Low stock</h2>'+lowT+
+  '<h2>Recent transactions from supplier to Joie</h2>'+tbl(['Reference','Supplier','Items','Amount','Date','Status'],[['SUP-2210','Bean &amp; Brew Co.','Arabica Beans x20',php(13600),'Nov 5','Received'],['SUP-2209','Dairy Direct','Fresh Milk x60',php(5700),'Nov 4','Received'],['SUP-2208','PackRight','Paper Cups x30',php(6300),'Nov 4','Pending'],['SUP-2207','Syrup Works','Vanilla Syrup x12',php(5040),'Nov 2','Rejected']])],
+ 'accounts-list':()=>['Accounts','Everyone who can sign in',bar('Register Account','register-account')+tbl(['ID','Username','Account Type','Date / Time Created','Actions'],[[1,'admin','Administrator','Oct 01, 2026 09:00 AM',ACT],[2,'maria.cruz','Manager','Oct 03, 2026 01:15 PM',ACT],[3,'jun.reyes','Staff','Oct 10, 2026 08:40 AM',ACT],[4,'ana.lim','Staff','Oct 22, 2026 11:05 AM',ACT]])],
+ 'register-account':()=>['Register Account','Create a new login',form([['Username','text'],['Email','email'],['Password','password'],['Status','select',['Active','Inactive']]],'Register account','accounts-list')],
+ 'stock-items':()=>['Stock Items','All items in inventory',bar('Add Item','add-item')+tbl(['Item ID','Item Name','Description','Category','Stock Quantity','Status','Price','Actions'],items.map(i=>[i[0],i[1],i[2],i[3],i[4],B(i[5]),php(i[6]),ACT]))],
+ 'add-item':()=>['Add Item','Add a new item to stock',form([['Item name','text'],['Category','select',['Coffee','Dairy','Syrups','Supplies']],['Price (₱)','number'],['Initial stock','number'],['Barcode','text'],['Upload picture','file'],['Description','area',0,1]],'Add item','stock-items')],
+ 'stock-in':()=>['Stock In / Adjustment','Record deliveries and update received quantities',form([['Item','select',items.map(i=>i[1])],['Supplier','text'],['Quantity received','number'],['Date received','date'],['Type','select',['Stock in','Adjustment']],['Notes','text']],'Save entry','stock-items')+'<h2>Recent entries</h2>'+tbl(['Date','Item','Type','Quantity'],[['Nov 5','Arabica Beans 1kg','Stock in','+20'],['Nov 4','Fresh Milk 1L','Stock in','+60'],['Nov 3','Paper Cups 12oz','Adjustment','-2']])],
+ 'transfer-orders':()=>['Transfer Orders','Move stock between locations',bar('New Transfer','transfer-orders')+tbl(['Transfer Order ID','Source Location','Destination Location','Item Name','Quantity','Transfer Date','Transfer Status'],[['TO-0005','Storage Room','Main Counter','Fresh Milk 1L',12,'Nov 6','Pending'],['TO-0004','Main Counter','Storage Room','Paper Cups 12oz',4,'Nov 5','Approved'],['TO-0003','Warehouse','Main Counter','Arabica Beans 1kg',10,'Nov 3','Completed'],['TO-0002','Warehouse','Storage Room','Oat Milk 1L',8,'Nov 2','Rejected']].map(r=>{r[6]=B(r[6]);return r}))],
+ 'waste-items':()=>['Waste Items','Items removed from stock',bar('Record Waste','waste-items')+tbl(['Item ID','Item Name','Date / Time','Quantity Removed','Reason'],[['ITM-002','Fresh Milk 1L','Nov 5, 4:10 PM',3,B('Expired')],['ITM-005','Paper Cups 12oz','Nov 4, 9:30 AM',2,B('Damage')],['ITM-003','Oat Milk 1L','Nov 2, 6:00 PM',1,B('Spoilage')]])],
+ 'purchase-orders':()=>['Purchase Orders','Orders placed with suppliers',bar('New Order','purchase-orders')+tbl(['Reference No.','Description','Line Items','Order Status','Target Date','Total Price'],[['PO-0031','Monthly coffee restock','3 / 3',B('Completed'),'Nov 05',php(27200)],['PO-0032','Dairy weekly','1 / 2',B('Partial'),'Nov 08',php(9500)],['PO-0033','Packaging','0 / 2',B('Pending'),'Nov 12',php(12600)]])],
+ 'sales-orders':()=>['Sales Orders','Orders from customers',bar('New Order','sales-orders')+tbl(['Reference No.','Description','Line Items','Shipments','Order Status','Target Date','Shipment Date','Total Price'],[['SO-0120','Office coffee supply','2 / 2','1 / 1',B('Completed'),'Nov 03','Nov 03',php(5400)],['SO-0121','Cafe wholesale beans','1 / 1','0 / 1',B('Pending'),'Nov 09','-',php(13600)],['SO-0122','Event catering','4 / 4','1 / 2',B('Shipped'),'Nov 07','Nov 06',php(8250)]])],
+ 'pending-shipments':()=>['Pending Shipments','Orders waiting to be delivered',bar()+tbl(['Order Number','Order Status','Shipment Reference','Item','Contact Number','Delivered','Shipment','Delivery Date','Invoice'],[['SO-0121',B('Pending'),'SH-0045','Arabica Beans 1kg','0917 555 0142','No','Not shipped','Nov 09','<button class="sm">View</button>'],['SO-0122',B('Shipped'),'SH-0046','Latte Mix x20','0918 555 0188','No','In transit','Nov 07','<button class="sm">View</button>']])],
+ 'category-list':()=>['Category List','Group your items',bar('Add Category','category-list')+tbl(['Category ID','Category Name','Description','Number of Items','Actions'],[['CAT-01','Coffee','Beans and ground coffee',12,'<div class="act"><button class="sm">Edit</button><button class="sm d">Delete</button><button class="sm">'+'Active</button></div>'],['CAT-02','Dairy','Milk and cream',8,'<div class="act"><button class="sm">Edit</button><button class="sm d">Delete</button><button class="sm">Active</button></div>'],['CAT-03','Syrups','Flavored syrups',6,'<div class="act"><button class="sm">Edit</button><button class="sm d">Delete</button><button class="sm">Active</button></div>'],['CAT-04','Supplies','Cups, lids, napkins',15,'<div class="act"><button class="sm">Edit</button><button class="sm d">Delete</button><button class="sm">Inactive</button></div>']])],
+ 'category-items':()=>['Category Items','Items inside a category','<div class="bar"><select class="in"><option>Coffee</option><option>Dairy</option><option>Syrups</option><option>Supplies</option></select></div>'+tbl(['Item ID','Item Name','Description'],[[items[0][0],items[0][1],items[0][2]],['ITM-006','Decaf Beans 1kg','Swiss water process']])],
+ 'tables-reserved':()=>['Tables Reserved','Bookings made from the website',bar()+tbl(['Booking ID','Guest Name','Table','Guests','Date','Time','Status'],[['RSV-301','Carla Santos','Table 4',4,'Nov 6','6:00 PM',B('Approved')],['RSV-302','Mark Tan','Table 7',2,'Nov 6','7:30 PM',B('Pending')],['RSV-303','Liza Gomez','Table 1',6,'Nov 7','12:00 PM',B('Approved')],['RSV-304','Paolo Diaz','Table 3',3,'Nov 7','5:00 PM',B('Cancelled')]])],
+ 'sales-report':()=>{const s=sales[tab];return ['Sales Report','Revenue and transactions by period',
+  `<div class="tabs">${Object.keys(sales).map(k=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';render()">${k}</button>`).join('')}</div>`+
+  cards([['Sales summary: total',php(s[0]),1],['Transactions',s[1].toLocaleString()],['Average order value',php(s[2])]])+
+  tbl(['Transaction ID','Date and Time','Items Sold','Quantity','Total Amount'],tx.map(t=>[t[0],t[1],t[2],t[3],t[4]]))]},
+ 'stock-report':()=>['Stock Report','Current balances',tbl(['Item Name','Category','Current Stock Balance'],items.map(i=>[i[1],i[3],i[4]]))+'<h2>Out of stock summary</h2>'+tbl(['Item Name','Category','Last Stocked'],[['Vanilla Syrup 750ml','Syrups','Oct 28']])],
+ 'transfer-history':()=>['Transfer History','Past and open transfers',`<h2>Pending transfer</h2>`+tbl(['ID','From','To','Item','Qty'],[['TO-0005','Storage Room','Main Counter','Fresh Milk 1L',12]])+'<h2>Complete stock transfer</h2>'+tbl(['ID','From','To','Item','Qty'],[['TO-0003','Warehouse','Main Counter','Arabica Beans 1kg',10]])+'<h2>Rejected transfer</h2>'+tbl(['ID','From','To','Item','Qty'],[['TO-0002','Warehouse','Storage Room','Oat Milk 1L',8]])]
+};
+const go=id=>{location.hash=id};
+function render(){
+  const id=location.hash.slice(1)||'overview';
+  const g=Object.keys(NAV).find(k=>NAV[k][1].some(s=>s[0]==id))||'dashboard';
+  const cur=NAV[g][1].find(s=>s[0]==id)||NAV[g][1][0];
+  $('#top').innerHTML=Object.keys(NAV).map(k=>`<button class="${k==g?'on':''}" onclick="go('${NAV[k][1][0][0]}')">${NAV[k][0]}</button>`).join('');
+  $('#side').innerHTML=NAV[g][1].map(s=>`<button class="${s[0]==cur[0]?'on':''}" onclick="go('${s[0]}')">${s[1]}</button>`).join('');
+  $('#crumb').textContent=NAV[g][0];
+  const v=(V[cur[0]]||V.overview)();
+  $('#main').innerHTML=`<h1>${v[0]}</h1><div class="sub">${v[1]}</div><div class="hr" style="margin-top:0"></div>${v[2]}`;
+}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
