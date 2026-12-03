@@ -1,0 +1,149 @@
+/* =========================================================
+   Joié Café — 3D cylinder carousel (hero)
+   Loads after styles.css. Uses the same palette variables.
+   ========================================================= */
+
+.cylinder {
+  --w: 235px;                 /* face width  (set by cylinder.js) */
+  --r: 306px;                 /* cylinder radius (set by cylinder.js) */
+  perspective: 1700px;
+  perspective-origin: 50% 42%;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  aspect-ratio: auto;
+  height: min(560px, 66vh);
+  min-height: 420px;
+}
+.cylinder:hover { box-shadow: none; }
+.cylinder:focus-visible { box-shadow: none; outline: 2px dashed var(--clay); outline-offset: 10px; border-radius: 28px; }
+
+/* ---------- Rotating stage ---------- */
+.cylinder .carousel-track {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform:
+    translateZ(calc(var(--r) * -1))
+    rotateX(var(--tilt, -3deg))
+    rotateY(calc(var(--rot, 0) * -1deg));
+  transition: transform 1.3s cubic-bezier(.19, .9, .22, 1);
+  will-change: transform;
+}
+.cylinder.is-intro .carousel-track { transition-duration: 2.6s; transition-timing-function: cubic-bezier(.16, .8, .2, 1); }
+.cylinder.is-dragging .carousel-track { transition: none; }
+.cylinder.is-dragging { cursor: grabbing; }
+
+/* ---------- Faces ---------- */
+.cylinder .slide,
+.cylinder .slide.is-active {
+  inset: auto; top: 0; left: 50%;
+  width: var(--w); height: 100%;
+  margin-left: calc(var(--w) * -.5);
+  transform: rotateY(var(--a, 0deg)) translateZ(var(--r));
+  visibility: visible; opacity: 1;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 60px rgba(var(--glow), .35), inset 0 0 0 1px rgba(247, 239, 230, .18);
+  transition: opacity .9s var(--ease), filter .9s var(--ease), box-shadow .9s var(--ease);
+}
+
+/* depth fade by distance from the front */
+.cylinder .slide[data-d="0"] { filter: none; box-shadow: 0 44px 90px rgba(var(--glow), .55), 0 0 0 2px rgba(213, 138, 122, .6); }
+.cylinder .slide[data-d="1"] { opacity: .85; filter: brightness(.82) saturate(.9); }
+.cylinder .slide[data-d="2"] { opacity: .5;  filter: brightness(.65) blur(1.5px); }
+.cylinder .slide[data-d="3"],
+.cylinder .slide[data-d="4"] { opacity: 0; }
+
+/* curved-glass shading + sweeping shine */
+.cylinder .slide::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(40, 20, 10, .5), rgba(40, 20, 10, 0) 24%, rgba(40, 20, 10, 0) 76%, rgba(40, 20, 10, .5));
+}
+.cylinder .slide::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 38%; z-index: 2; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent);
+  transform: skewX(-18deg); opacity: 0;
+}
+.cylinder .slide[data-d="0"]::before { animation: sheen 4.5s 1s ease-in-out infinite; }
+
+.cylinder .art-icon { width: 52%; }
+
+/* info card on each face */
+.cylinder .slide-holder {
+  z-index: 3; opacity: 1; transform: none;
+  left: 10px; right: 10px; bottom: 10px;
+  flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px;
+}
+.cylinder .holder-name { font-size: .95rem; }
+.cylinder .holder-meta { font-size: .68rem; }
+.cylinder .slide[data-d="0"] .slide-holder { animation: riseIn .8s .3s var(--ease) both; }
+
+/* ---------- Controls ---------- */
+.cylinder .carousel-btn {
+  opacity: 1; top: 44%; z-index: 6;
+  background: var(--espresso); color: var(--cream);
+  box-shadow: 0 10px 24px rgba(var(--glow), .35);
+}
+.cylinder .carousel-btn--prev { left: -6px;  transform: none; }
+.cylinder .carousel-btn--next { right: -6px; transform: none; }
+.cylinder .carousel-btn:hover { background: var(--terracotta); transform: scale(1.12); }
+
+.cylinder .carousel-dots { top: auto; bottom: -38px; }
+.cylinder .dot { background: rgba(106, 63, 43, .22); }
+.cylinder .dot::after { background: var(--terracotta); }
+
+/* ---------- Brown glow ---------- */
+.cylinder .glow-ripple { z-index: 7; animation-name: rippleSm; }
+.cylinder.is-glowing { animation: floaty 7s ease-in-out infinite; }   /* keep the float, no gold/frame pulse */
+.cylinder.is-glowing .cyl-floor { animation: floorFlash .9s var(--ease); }
+
+/* ---------- Pedestal pulses + rising sparks ---------- */
+.cyl-floor {
+  position: absolute; left: 50%; bottom: -46px; z-index: 0;
+  width: 96%; height: 74px; transform: translateX(-50%); pointer-events: none;
+}
+.cyl-floor::before {
+  content: ""; position: absolute; inset: 14% 6%; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(var(--glow), .55), transparent 70%);
+  filter: blur(10px); animation: floorBreath 4s ease-in-out infinite;
+}
+.cyl-floor i {
+  position: absolute; inset: 0; border-radius: 50%; opacity: 0;
+  border: 2px solid rgba(176, 90, 60, .55);
+  background: radial-gradient(ellipse at center, rgba(var(--glow), .22), transparent 70%);
+  animation: floorRing 4.8s ease-out infinite;
+}
+.cyl-floor i:nth-child(2) { animation-delay: 1.6s; }
+.cyl-floor i:nth-child(3) { animation-delay: 3.2s; }
+
+.cyl-spark {
+  position: absolute; bottom: 8%; left: var(--x, 50%); z-index: 1; pointer-events: none;
+  width: var(--s, 8px); height: var(--s, 8px); border-radius: 50%;
+  background: radial-gradient(circle, var(--blush), var(--clay));
+  box-shadow: 0 0 12px rgba(213, 138, 122, .8);
+  opacity: 0; animation: spark var(--dur, 7s) var(--dl, 0s) ease-in infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes sheen { 0% { left: -60%; opacity: 0; } 12% { opacity: 1; } 40% { left: 130%; opacity: 0; } 100% { left: 130%; opacity: 0; } }
+@keyframes rippleSm { from { transform: scale(1); opacity: 1; } to { transform: scale(9); opacity: 0; } }
+@keyframes floorRing { 0% { transform: scale(.35); opacity: .9; } 100% { transform: scale(1.15); opacity: 0; } }
+@keyframes floorBreath { 0%, 100% { opacity: .7; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes floorFlash { 0% { filter: brightness(1); transform: translateX(-50%) scale(1); } 40% { filter: brightness(1.6); transform: translateX(-50%) scale(1.08); } 100% { filter: brightness(1); transform: translateX(-50%) scale(1); } }
+@keyframes spark {
+  0%   { transform: translate(0, 0) scale(.4); opacity: 0; }
+  15%  { opacity: .9; }
+  100% { transform: translate(var(--dx, 20px), -420px) scale(1); opacity: 0; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .cylinder { height: 440px; min-height: 0; }
+  .cylinder .carousel-btn--prev { left: 0; }
+  .cylinder .carousel-btn--next { right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyl-spark, .cyl-floor i { display: none; }
+}

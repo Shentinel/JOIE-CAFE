@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservation — Joié Café &amp; Flower Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cylinder.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+
+      <a href="index.html" class="brand" aria-label="Joié Café &amp; Flower Studio – Home">
+        <span class="brand-name">JOÍE</span>
+        <span class="brand-tag">Café &amp; Flower Studio</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="reservation.html" class="active" aria-current="page">Reservation</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="res-hero">
+      <img class="res-hero-img" src="images/reservation-hero.jpg" alt="Joié dining area with flowers, tables and the pastry counter" onerror="this.remove()">
+      <h1 class="res-hero-title">Reservation</h1>
+    </section>
+
+    <!-- ===== STEP BY STEP ===== -->
+    <section class="proc" id="booking">
+      <div class="container">
+        <h2 class="proc-title" data-reveal="up">Step by step Procedure</h2>
+
+        <!-- ROW 1: floor plan + reservation -->
+        <div class="proc-grid">
+
+          <!-- Floor plan (left) -->
+          <div class="plan-card" data-reveal="up">
+            <div class="plan-head">
+              <div>
+                <span class="section-eyebrow">STEP 1 · FLOOR PLAN</span>
+                <h3 class="plan-title">Choose your table</h3>
+              </div>
+              <p class="plan-hint" id="plan-hint">Tap a table to select it.</p>
+            </div>
+
+            <div class="plan-wrap" id="plan-wrap">
+              <svg id="floorplan" viewBox="0 0 600 540" role="group" aria-label="Café floor plan"></svg>
+            </div>
+
+            <ul class="legend" aria-label="Legend">
+              <li><i class="lg lg--free"></i> Available</li>
+              <li><i class="lg lg--sel"></i> Your table</li>
+              <li><i class="lg lg--res"></i> Reserved</li>
+              <li><i class="lg lg--small"></i> Too small for your group</li>
+            </ul>
+          </div>
+
+          <!-- Reservation card (right) -->
+          <form class="card" id="reserve-form" novalidate data-reveal="up" style="--d:120ms">
+            <div class="card-brand">
+              <span class="card-logo">JOÍE</span>
+              <span class="card-sub">Café &amp; Flower Studio</span>
+            </div>
+
+            <div class="table-row">
+              <label class="lbl" for="f-table">Table number</label>
+              <input type="text" id="f-table" class="pill pill--center" readonly placeholder="Select on floor plan">
+            </div>
+
+            <div class="table-row">
+              <span class="lbl">Guests</span>
+              <div class="stepper">
+                <button type="button" id="g-minus" aria-label="Fewer guests">−</button>
+                <output id="g-count" aria-live="polite">2</output>
+                <button type="button" id="g-plus" aria-label="More guests">+</button>
+              </div>
+            </div>
+
+            <div class="two">
+              <div>
+                <label class="lbl" for="f-first">First name</label>
+                <input type="text" id="f-first" class="pill" autocomplete="given-name">
+              </div>
+              <div>
+                <label class="lbl" for="f-last">Last name</label>
+                <input type="text" id="f-last" class="pill" autocomplete="family-name">
+              </div>
+            </div>
+
+            <span class="lbl">Date and time</span>
+            <div class="dt-box">
+              <input type="hidden" id="f-date">
+              <input type="hidden" id="f-time">
+              <div class="cal" id="cal"></div>
+              <p class="picked" id="picked-date">No date selected</p>
+              <div class="slots" id="slots" role="listbox" aria-label="Choose a time"></div>
+              <p class="picked" id="picked-time">Select a date first</p>
+            </div>
+
+            <p class="form-msg" id="msg-1" role="alert"></p>
+            <button type="submit" class="btn-dark" id="reserve-btn">Confirm Reservation</button>
+          </form>
+        </div>
+
+        <!-- ROW 2: Instapay QR + payment (revealed after Confirm Reservation) -->
+        <div class="proc-grid pay-row" id="pay-row" hidden>
+
+          <div class="card qr-card">
+            <div class="card-brand">
+              <span class="card-logo">JOÍE</span>
+              <span class="card-sub">Café &amp; Flower Studio</span>
+            </div>
+            <h3 class="lbl lbl--center">Instapay QR</h3>
+            <div class="qr-box">
+              <img src="images/instapay-qr.png" alt="Instapay QR code for Joié Café" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'qr-missing',textContent:'Add your Instapay QR image at images/instapay-qr.png'}))">
+            </div>
+            <p class="qr-amount">Reservation deposit <strong id="qr-amount">₱0.00</strong></p>
+            <div class="summary" id="summary"></div>
+            <p class="note">Scan with any Instapay-enabled banking or e-wallet app, then enter the reference number from your receipt. The deposit is deducted from your bill.</p>
+          </div>
+
+          <form class="card" id="pay-form" novalidate>
+            <div class="card-brand">
+              <span class="card-logo">JOÍE</span>
+              <span class="card-sub">Café &amp; Flower Studio</span>
+            </div>
+
+            <label class="lbl" for="p-ref">Reference number</label>
+            <input type="text" id="p-ref" class="pill" placeholder="Instapay transaction reference" autocomplete="off">
+
+            <div class="two">
+              <div>
+                <label class="lbl" for="p-email">Email</label>
+                <input type="email" id="p-email" class="pill" autocomplete="email" placeholder="Confirmation goes here">
+              </div>
+              <div>
+                <label class="lbl" for="p-phone">Phone number</label>
+                <input type="tel" id="p-phone" class="pill" autocomplete="tel" placeholder="09XX XXX XXXX">
+              </div>
+            </div>
+
+            <label class="lbl" for="p-note">Note</label>
+            <textarea id="p-note" class="pill pill--area" rows="5" placeholder="Birthday, high chair, flower order… (optional)"></textarea>
+
+            <p class="form-msg" id="msg-2" role="alert"></p>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost" id="back-1">← Edit reservation</button>
+              <button type="submit" class="btn-dark" id="pay-btn">Confirm Payment</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== CONFIRMED DIALOG ===== -->
+  <div class="modal" id="done-modal" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>
+    <div class="modal-card">
+      <div class="done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 id="done-title">You're all set!</h3>
+      <p class="done-ref">Reference <strong id="done-ref">—</strong></p>
+      <div class="summary" id="done-summary"></div>
+      <p class="email-status" id="email-status"></p>
+      <div class="btn-row">
+        <button type="button" class="btn-ghost" id="new-res">New reservation</button>
+        <a href="index.html" class="btn-dark">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="Joié Café & Flower Studio – Home">
+            <span class="brand-name">JOÍE</span>
+            <span class="brand-tag">Café &amp; Flower Studio</span>
+          </a>
+          <p class="footer-about">
+            Serving warm cups, comforting meals, and botanical blooms in a serene setting.
+            Driven by persistent stock management, fresh commissary restocking, and care
+            for every customer.
+          </p>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer navigation">
+          <h3 class="footer-heading">EXPLORE</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">VISIT JOIÉ</h3>
+          <ul class="footer-info">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span>Unit 4, Heritage Plaza, Cor. Acacia Avenue,<br>Makati City, Metro Manila</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Daily: 7:00 AM – 10:00 PM</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <a href="tel:+6328892565">+63 (02) 8892-JOIE</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © 2026 Joié Café. All rights reserved. System developed for Joié Café
+          Purchasing &amp; Supply Management. <a href="privacy.html">Privacy</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- EmailJS (sends the confirmation email from the browser) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js"></script>
+  <script src="reservation.js"></script>
+</body>
+</html>
